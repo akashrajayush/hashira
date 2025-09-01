@@ -1,3 +1,6 @@
+// Polynomial Recovery with BigInt Fractions (Print Constant Term Only)
+// Run: node solution.js < test.json
+
 const fs = require("fs");
 
 // ---- Fraction class with BigInt ----
@@ -121,7 +124,6 @@ function main() {
   const input = fs.readFileSync(0, "utf8");
   const data = JSON.parse(input);
 
-  const n = data.keys.n;
   const k = data.keys.k;
   const m = k - 1;
 
@@ -155,8 +157,8 @@ function main() {
   // Solve
   const coeffs = solveLinearSystem(matrix, rhs);
 
-  // Print coefficients
-  console.log(coeffs.map(c => c.toString()).join(" "));
+  // Print only constant term (a0)
+  console.log(coeffs[0].toString());
 }
 
 main();
